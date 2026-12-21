@@ -2,6 +2,12 @@
 
 **Python-like syntax. Write in ANY human language.**
 
+- **Official Website:** https://infinite-lang-code.web.app
+- **Live Browser Code IDE:** https://infinite-lang-code.web.app/editor
+- **GitHub Repository:** https://github.com/Shreyasranveer08/infinite-lang
+- **Download Setup (.zip):** https://infinite-lang-code.web.app/dist/infinite-lang-4.0.0-setup.zip
+- **Language Spec:** https://infinite-lang-code.web.app/SPEC.md
+
 Infinite Language (`.inf`) is a clean, indentation-based programming language designed to be super easy to read and write — whether you prefer **English**, **Hinglish**, **Hindi**, **Spanish**, **French**, **German**, **Japanese**, **Chinese**, **Arabic**, **Russian**, **Portuguese**, **Bengali**, **Tamil**, **Telugu**, **Marathi**, **Urdu**, **Gujarati**, or even **mixing them in the same file**!
 
 ## Download & Install (Works in Every CMD / PowerShell / VS Code!)
