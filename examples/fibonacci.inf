@@ -1,0 +1,13 @@
+# Fibonacci in Infinite Language (Python-like syntax)
+
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+results = []
+for i in range(10):
+    results.append(fib(i))
+
+print("First 10 Fibonacci numbers:", results)
+print("Sum:", sum(results))

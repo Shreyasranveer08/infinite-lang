@@ -1,0 +1,33 @@
+# Infinite Language v3.0 — One Language, Every Domain!
+import stats
+import db
+import crypto
+import web
+import json
+import sysinfo
+
+say "=== System ==="
+say "Platform:", sysinfo.platform()
+
+say "\n=== Data Science (R / Julia / MATLAB style) ==="
+scores = [72, 85, 90, 95, 88]
+say "Mean:", stats.mean(scores), "| Median:", stats.median(scores)
+say "StdDev:", round(stats.stdev(scores), 2)
+say "Dot([1,2,3], [4,5,6]):", stats.dot([1, 2, 3], [4, 5, 6])
+
+say "\n=== SQL Database (Built-in SQLite!) ==="
+conn = db.open(":memory:")
+conn.exec("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, role TEXT)")
+conn.exec("INSERT INTO users (name, role) VALUES (?, ?)", ["Aarav", "Creator"])
+conn.exec("INSERT INTO users (name, role) VALUES (?, ?)", ["Diya", "Engineer"])
+rows = conn.query("SELECT * FROM users")
+say "Rows:", json.dumps(rows)
+conn.close()
+
+say "\n=== Crypto / Security ==="
+say "SHA-256('infinite'):", crypto.sha256("infinite")
+say "UUID:", crypto.uuid()
+
+say "\n=== Web HTML Generator ==="
+page = web.html("Infinite App", "<h1>Hello from Infinite v3.0!</h1>")
+say "HTML length:", len(page), "bytes"

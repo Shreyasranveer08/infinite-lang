@@ -1,0 +1,20 @@
+# Infinite Language - Hinglish Example
+
+naam = "Bhai"
+dikhao(f"Namaste {naam}! Infinite Language mein aapka swagat hai!")
+
+kaam namaste(kisko):
+    wapas f"Kya haal hai, {kisko}?"
+
+dikhao(namaste("Dost"))
+
+score = 88
+agar score >= 90:
+    dikhao("Grade: A+")
+warna_agar score >= 75:
+    dikhao("Grade: A (Mast!)")
+warna:
+    dikhao("Grade: Keep going!")
+
+har i mein ginti(1, 6):
+    dikhao(f"Step {i}")

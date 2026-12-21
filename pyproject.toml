@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infinite-lang"
+version = "4.0.0"
+description = "Infinite Language — Python-inspired, ultra-easy programming language where you can write in ANY human language."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Infinite Language Creator" }]
+license = { text = "MIT" }
+
+[project.scripts]
+infinite = "infinite.cli:main"
+inf = "infinite.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["infinite*"]
+
+[tool.setuptools.package-data]
+infinite = ["lang_packs/*.json", "playground_ui.html"]

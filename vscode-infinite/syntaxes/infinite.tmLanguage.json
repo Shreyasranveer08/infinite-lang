@@ -1,0 +1,88 @@
+{
+  "name": "Infinite Language",
+  "scopeName": "source.infinite",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#builtins" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.infinite",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.triple.infinite",
+          "begin": "([fF]?\"\"\"|[fF]?''')",
+          "end": "(\"\"\"|''')"
+        },
+        {
+          "name": "string.quoted.double.infinite",
+          "begin": "[fF]?\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.infinite", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.quoted.single.infinite",
+          "begin": "[fF]?'",
+          "end": "'",
+          "patterns": [
+            { "name": "constant.character.escape.infinite", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.infinite",
+          "match": "\\b\\d+(?:_\\d+)*(?:\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.infinite",
+          "match": "\\b(if|elif|else|while|for|repeat|in|def|return|break|continue|pass|and|or|not|try|except|import|agar|warna_agar|ya_agar|warna|jabtak|har|dohrao|baar|mein|kaam|banao|wapas|bhejo|ruko|todo|aage|chhodo|khali|aur|ya|nahi|koshish|pakdo|lao|si|sino_si|sino|mientras|para|repetir|en|definir|funcion|retornar|sinon_si|sinon|tantque|pour|repeter|dans|fonction|retourner|wenn|sonst|solange|funktion|zurueck|se|senao|enquanto|funcao|retorne|если|иначе|пока|для|функция|вернуть)\\b|(अगर|यदि|अन्यथा_अगर|वरना_अगर|वरना|अन्यथा|जबतक|हर|दोहराओ|में|कार्य|काम|वापस|रुको|आगे|छोड़ो|और|या|नहीं|कोशिश|पकड़ो|लाओ|જો|નહીંતર|જ્યાંસુધી|દરેક|માં|કાર્ય|પાછું|もし|そうでなければ|あいだ|くりかえし|くりかえす|関数|返す|如果|否则|当|对于|重复|定义|返回|إذا|اذا|والا|طالما|لكل|دالة|ارجع)"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.infinite",
+          "match": "\\b(True|False|None|sach|jhooth|jhoot|kuchnahi|Verdadero|verdadero|Falso|falso|Nada|Vrai|vrai|Faux|faux|Rien|Wahr|Falsch|Nichts|Истина|Ложь|Ничто)\\b|(सत्य|सच|असत्य|झूठ|कुछनहीं|સાચું|ખોટું|કંઈનહીં|真|偽|假|無|空|صحيح|خطأ|لاشيء)"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.infinite",
+          "match": "\\b(print|say|show|input|len|range|type|int|float|str|bool|list|dict|abs|min|max|sum|round|sorted|reversed|enumerate|zip|append|dikhao|likho|bolo|puchho|lambai|ginti|kism|jod|imprimir|mostrar|leer|rango|suma|afficher|demander|longueur|plage|drucke|zeige|eingabe|summe|escreva|leia|tamanho|печать|ввод|длина|сумма)\\b|(छापो|दिखाओ|लिखो|पूछो|लंबाई|गिनती|प्रकार|जोड़|છાપો|બતાવો|લંબાઈ|શ્રેણી|表示|入力|長さ|範囲|合計|打印|输入|长度|范围|求和|اطبع|ادخل|طول|نطاق|مجموع)"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.infinite",
+          "match": "(==|!=|<=|>=|//|\\*\\*|\\+=|-=|\\*=|/=|%=|[+\\-*/%=<>])"
+        }
+      ]
+    }
+  }
+}

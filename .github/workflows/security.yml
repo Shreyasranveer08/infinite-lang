@@ -1,0 +1,33 @@
+name: Security Checks
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  secret-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for accidentally committed secret files
+        run: |
+          if find . -maxdepth 3 \( -name ".env" -o -name "*.pem" -o -name "*.key" -o -name "*service-account*.json" \) -not -path "./.git/*" | grep -q .; then
+            echo "ERROR: Potential secret file committed!"
+            exit 1
+          fi
+          echo "OK: No secret files detected."
+
+      - name: Scan source for common leaked tokens
+        run: |
+          if grep -rnE "(AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z\-_]{35}|ghp_[0-9A-Za-z]{36}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)" . --exclude-dir=.git --exclude-dir=dist; then
+            echo "ERROR: Potential hardcoded secret/token found!"
+            exit 1
+          fi
+          echo "OK: No hardcoded tokens detected."

@@ -1,0 +1,33 @@
+# Mix ANY human languages in a single Infinite script!
+
+# English
+greeting = "Hello"
+print(greeting + " from English!")
+
+# Hinglish
+agar sach:
+    dikhao("Hinglish bol raha hoon bhai!")
+
+# Hindi
+अगर सत्य:
+    छापो("हिन्दी भी साथ में चलती है!")
+
+# Spanish
+si verdadero:
+    imprimir("¡Hola desde Español!")
+
+# French
+si vrai:
+    afficher("Bonjour depuis le Français!")
+
+# Japanese
+もし 真:
+    表示("日本語でも書けます！")
+
+# Chinese
+如果 真:
+    打印("也可以用中文编程！")
+
+# Arabic
+إذا صحيح:
+    اطبع("يمكنك الكتابة بالعربية أيضًا!")

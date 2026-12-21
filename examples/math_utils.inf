@@ -1,0 +1,9 @@
+# Reusable helper module in Infinite Language
+
+PI = 3.14159
+
+def square(n)
+    return n * n
+
+def greet(name)
+    return f"Hello from math_utils, {name}!"

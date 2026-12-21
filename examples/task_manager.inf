@@ -1,0 +1,38 @@
+# Infinite Language v4.0 Showcase: Task Manager (Classes + Comprehensions + SQLite + Stats)
+import db
+import stats
+import json
+
+class Task
+    def init(self, title, priority)
+        self.title = title
+        self.priority = priority
+
+    def label(self)
+        return f"[P{self.priority}] {self.title}"
+
+tasks = [
+    Task("Build Infinite VM", 1),
+    Task("Write VS Code snippets", 2),
+    Task("Ship v4.0.0 release", 1)
+]
+
+say "=== Active Tasks ==="
+for t in tasks
+    say " -", t.label()
+
+# List comprehension: high-priority task names
+urgent = [t.title for t in tasks if t.priority == 1]
+say "\nUrgent tasks:", json.dumps(urgent)
+
+# Save to SQLite & compute average priority
+conn = db.open(":memory:")
+conn.exec("CREATE TABLE tasks (title TEXT, priority INT)")
+for t in tasks
+    conn.exec("INSERT INTO tasks (title, priority) VALUES (?, ?)", [t.title, t.priority])
+
+rows = conn.query("SELECT * FROM tasks")
+say "Saved in SQLite:", len(rows), "tasks"
+priorities = [r["priority"] for r in rows]
+say "Average priority:", round(stats.mean(priorities), 2)
+conn.close()

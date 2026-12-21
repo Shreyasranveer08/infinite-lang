@@ -1,0 +1,632 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinite Programming Language</title>
+  <meta name="description" content="Infinite is a small, readable programming language where you can write code in 17 human languages using one compiler." />
+  <style>
+    :root {
+      --paper: #fafaf7;
+      --surface: #ffffff;
+      --ink: #16181d;
+      --ink-soft: #4a505c;
+      --ink-muted: #6e7582;
+      --rule: #e3e1da;
+      --accent: #1d4ed8;
+      --accent-dark: #163ca8;
+      --code-bg: #151820;
+      --code-ink: #e8ecf4;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Nirmala UI", Helvetica, Arial, sans-serif;
+      --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Nirmala UI", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: #efede6;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #1f2430;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header.site-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 20px;
+    }
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+    .wordmark:hover { text-decoration: none; }
+    .wordmark .sym { color: var(--accent); font-family: var(--sans); font-size: 20px; font-weight: 700; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14.5px;
+    }
+    .nav-links a { color: var(--ink-soft); }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+    .nav-ver {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 52px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 42px;
+      align-items: start;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4.4vw, 46px);
+      line-height: 1.16;
+      letter-spacing: -0.6px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero p.lead {
+      font-size: 17px;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+      max-width: 470px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border-radius: 5px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn:hover { text-decoration: none; border-color: #c6c3b8; background: #f5f4ef; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+    .hero-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Code Box */
+    .editor {
+      background: var(--code-bg);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #262b36;
+      box-shadow: 0 10px 28px rgba(20, 24, 32, 0.12);
+    }
+    .editor-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: #1e232e;
+      border-bottom: 1px solid #2c3342;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .editor-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .editor-tabs button {
+      background: transparent;
+      border: none;
+      color: #9aa5b8;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .editor-tabs button:hover { color: #fff; }
+    .editor-tabs button.active {
+      background: #2f3849;
+      color: #fff;
+    }
+    .run-btn {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .run-btn:hover { background: #1d4ed8; }
+    .editor pre {
+      margin: 0;
+      padding: 16px 18px;
+      color: var(--code-ink);
+      font-family: var(--mono);
+      font-size: 13.5px;
+      line-height: 1.65;
+      overflow-x: auto;
+      min-height: 196px;
+    }
+    .editor-out {
+      padding: 11px 18px;
+      background: #101319;
+      border-top: 1px solid #262b36;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #93e2b0;
+      min-height: 54px;
+    }
+    .editor-out .lbl {
+      color: #6c778b;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .c { color: #76839a; }
+    .k { color: #93b4ff; }
+    .s { color: #a7e0a3; }
+    .n { color: #f6c177; }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    section h2 {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 10px;
+    }
+    section > .wrap > p.sub {
+      color: var(--ink-soft);
+      max-width: 640px;
+      margin-bottom: 26px;
+    }
+
+    /* 3-column principles */
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .cols-3 h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .cols-3 p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Download table */
+    .dl-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .dl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--rule);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .dl-row:last-child { border-bottom: none; }
+    .dl-row strong { display: block; font-size: 15px; }
+    .dl-row small { color: var(--ink-muted); font-size: 13px; font-family: var(--mono); }
+    .sha {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: #f3f1ea;
+      border: 1px solid var(--rule);
+      padding: 9px 12px;
+      border-radius: 4px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+    }
+    pre.cmd {
+      background: var(--code-bg);
+      color: #dce3f0;
+      padding: 14px 16px;
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.65;
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    /* Keyword reference table */
+    .tbl-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--rule);
+      white-space: nowrap;
+    }
+    th {
+      background: #f4f3ee;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Footer */
+    footer {
+      padding: 34px 0 46px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a { color: var(--ink-soft); }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .cols-3 { grid-template-columns: 1fr; gap: 20px; }
+      .nav-links { gap: 14px; }
+      .nav-ver { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a href="#" class="wordmark"><span class="sym">∞</span> Infinite</a>
+      <nav class="nav-links">
+        <a href="#download">Download</a>
+        <a href="#tour">Tour</a>
+        <a href="#languages">Languages</a>
+        <a href="SPEC.md">Spec</a>
+        <a href="editor.html" >Playground</a>
+      </nav>
+      <span class="nav-ver">v4.0.0</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Write clean code in your own language.</h1>
+          <p class="lead">
+            Infinite is a small, Python-inspired programming language with optional colons,
+            bracket-free printing, a bytecode compiler, and built-in support for 17 human languages.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="dist/infinite-lang-4.0.0-setup.zip" download>Download v4.0.0 (.zip)</a>
+            <a class="btn" href="#download">Install instructions</a>
+          </div>
+          <p class="hero-note">
+            54 KB &middot; Requires Python 3.10+ &middot; No external dependencies &middot; MIT License
+          </p>
+        </div>
+
+        <div class="editor">
+          <div class="editor-bar">
+            <div class="editor-tabs" id="heroTabs"></div>
+            <button class="run-btn" id="heroRunBtn">Run</button>
+          </div>
+          <pre id="heroCode"></pre>
+          <div class="editor-out">
+            <span class="lbl">Output</span>
+            <div id="heroOut"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="why">
+      <div class="wrap">
+        <div class="cols-3">
+          <div>
+            <h3>Easy to read, fewer symbols</h3>
+            <p>
+              Inspired by the clarity of early languages like C and Python. Blocks do not require
+              trailing colons, printing does not require parentheses, and <code>repeat N</code>
+              replaces boilerplate range loops.
+            </p>
+          </div>
+          <div>
+            <h3>17 languages, one AST</h3>
+            <p>
+              Write in English, Hinglish, Hindi, Gujarati, Marathi, Bengali, Tamil, Telugu, Urdu,
+              Spanish, French, German, Portuguese, Japanese, Chinese, Arabic, or Russian. Every
+              script compiles to the same canonical tokens.
+            </p>
+          </div>
+          <div>
+            <h3>Small, inspectable toolchain</h3>
+            <p>
+              Comes with a CLI runner, interactive REPL, local browser playground, source-to-source
+              translator (<code>--translate</code>), token/AST inspector, and stack bytecode
+              disassembler (<code>--bytecode</code>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap">
+        <h2>Download &amp; Install</h2>
+        <p class="sub">
+          Download the setup archive below, extract it, and run the installer for your system.
+          After installation, the <code>infinite</code> command works from CMD, PowerShell,
+          VS Code, and Unix terminals.
+        </p>
+
+        <div class="dl-box">
+          <div class="dl-row">
+            <div>
+              <strong>infinite-lang-4.0.0-setup.zip</strong>
+              <small>Windows / macOS / Linux &middot; VM, stdlib, JS/Py/C transpiler, VS Code ext, SPEC.md</small>
+            </div>
+            <a class="btn btn-primary" href="dist/infinite-lang-4.0.0-setup.zip" download>Download (.zip)</a>
+          </div>
+          <div class="dl-row">
+            <div>
+              <strong>SHA256SUMS.txt</strong>
+              <small>Verify integrity of the setup package</small>
+            </div>
+            <a class="btn" href="dist/SHA256SUMS.txt" download>View checksum</a>
+          </div>
+        </div>
+
+        <div class="sha">Verify: <strong>certutil -hashfile infinite-lang-4.0.0-setup.zip SHA256</strong> &nbsp;|&nbsp; <a href="dist/SHA256SUMS.txt">SHA256SUMS.txt</a></div>
+
+        <div class="cols-3">
+          <div>
+            <h3>Windows (CMD)</h3>
+            <p>Extract the zip, then double-click <code>install.bat</code> or run:</p>
+            <pre class="cmd">install.bat
+infinite --version
+infinite examples\easy_syntax.inf</pre>
+          </div>
+          <div>
+            <h3>Windows (PowerShell)</h3>
+            <p>Installs the package and adds <code>bin\</code> to your User PATH:</p>
+            <pre class="cmd">.\install.ps1
+infinite --playground
+infinite --bytecode examples\fibonacci.inf</pre>
+          </div>
+          <div>
+            <h3>macOS / Linux</h3>
+            <p>Run the shell installer from the extracted folder:</p>
+            <pre class="cmd">chmod +x install.sh
+./install.sh
+infinite --version</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tour">
+      <div class="wrap">
+        <h2>A quick tour</h2>
+        <p class="sub">
+          Infinite keeps programs short and practical. You can also split projects across multiple
+          <code>.inf</code> files and translate existing code between languages.
+        </p>
+        <div class="cols-3">
+          <div>
+            <h3>Translate between languages</h3>
+            <pre class="cmd">infinite hello.inf --translate hi
+infinite hello.inf --translate en
+infinite fib.inf --translate ja</pre>
+          </div>
+          <div>
+            <h3>Multi-file imports</h3>
+            <pre class="cmd">import math_utils
+import json
+
+say math_utils.square(7)
+say json.dumps({"ok": True})</pre>
+          </div>
+          <div>
+            <h3>VS Code support</h3>
+            <p style="margin-bottom:8px;">Copy <code>vscode-infinite/</code> to your extensions folder:</p>
+            <pre class="cmd">%USERPROFILE%\.vscode\extensions\infinite-lang</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages">
+      <div class="wrap">
+        <h2>Core keywords</h2>
+        <p class="sub">
+          A sample of supported language packs. To add another language, place a JSON file inside
+          <code>infinite/lang_packs/</code> (see <code>gu.json</code> for an example).
+        </p>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Concept</th>
+                <th>English</th>
+                <th>Hinglish</th>
+                <th>Hindi</th>
+                <th>Gujarati</th>
+                <th>Spanish</th>
+                <th>Japanese</th>
+                <th>Chinese</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>print</td><td><code>say</code> / <code>print</code></td><td><code>dikhao</code></td><td><code>छापो</code></td><td><code>છાપો</code></td><td><code>imprimir</code></td><td><code>表示</code></td><td><code>打印</code></td></tr>
+              <tr><td>if</td><td><code>if</code></td><td><code>agar</code></td><td><code>अगर</code></td><td><code>જો</code></td><td><code>si</code></td><td><code>もし</code></td><td><code>如果</code></td></tr>
+              <tr><td>elif</td><td><code>elif</code></td><td><code>warna_agar</code></td><td><code>वरना_अगर</code></td><td><code>નહીંતર_જો</code></td><td><code>sino_si</code></td><td><code>さもなければもし</code></td><td><code>否则如果</code></td></tr>
+              <tr><td>else</td><td><code>else</code></td><td><code>warna</code></td><td><code>वरना</code></td><td><code>નહીંતર</code></td><td><code>sino</code></td><td><code>そうでなければ</code></td><td><code>否则</code></td></tr>
+              <tr><td>repeat</td><td><code>repeat</code></td><td><code>dohrao</code></td><td><code>दोहराओ</code></td><td>—</td><td><code>repetir</code></td><td><code>くりかえす</code></td><td><code>重复</code></td></tr>
+              <tr><td>def</td><td><code>def</code></td><td><code>kaam</code></td><td><code>कार्य</code></td><td><code>કાર્ય</code></td><td><code>funcion</code></td><td><code>関数</code></td><td><code>定义</code></td></tr>
+              <tr><td>return</td><td><code>return</code></td><td><code>wapas</code></td><td><code>वापस</code></td><td><code>પાછું</code></td><td><code>retornar</code></td><td><code>返す</code></td><td><code>返回</code></td></tr>
+              <tr><td>True / False</td><td><code>True</code> / <code>False</code></td><td><code>sach</code> / <code>jhooth</code></td><td><code>सत्य</code> / <code>असत्य</code></td><td><code>સાચું</code> / <code>ખોટું</code></td><td><code>Verdadero</code> / <code>Falso</code></td><td><code>真</code> / <code>偽</code></td><td><code>真</code> / <code>假</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>Infinite Language v4.0.0 &middot; MIT License</span>
+      <div class="foot-links">
+        <a href="SPEC.md">SPEC.md</a>
+        <a href="README.md">README.md</a>
+        <a href="dist/SHA256SUMS.txt">SHA256SUMS</a>
+        <a href="editor.html" >Playground</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const samples = [
+      {
+        label: "English",
+        code: `<span class="c"># easy_syntax.inf</span>
+name = <span class="s">"World"</span>
+<span class="k">say</span> <span class="s">"Hello,"</span>, name
+
+<span class="k">repeat</span> <span class="n">3</span> i
+    <span class="k">say</span> f<span class="s">"Step {i + 1}"</span>
+
+score = <span class="n">95</span>
+<span class="k">if</span> score >= <span class="n">90</span>
+    <span class="k">say</span> <span class="s">"Passed with distinction"</span>`,
+        out: ["Hello, World", "Step 1", "Step 2", "Step 3", "Passed with distinction"]
+      },
+      {
+        label: "Hinglish",
+        code: `<span class="c"># hello_hinglish.inf</span>
+naam = <span class="s">"Dost"</span>
+<span class="k">dikhao</span> <span class="s">"Namaste,"</span>, naam
+
+<span class="k">dohrao</span> <span class="n">3</span> i
+    <span class="k">dikhao</span> f<span class="s">"Kadam {i + 1}"</span>
+
+score = <span class="n">95</span>
+<span class="k">agar</span> score >= <span class="n">90</span>
+    <span class="k">dikhao</span> <span class="s">"Shandaar score!"</span>`,
+        out: ["Namaste, Dost", "Kadam 1", "Kadam 2", "Kadam 3", "Shandaar score!"]
+      },
+      {
+        label: "हिन्दी",
+        code: `<span class="c"># hello_hindi.inf</span>
+नाम = <span class="s">"दोस्त"</span>
+<span class="k">छापो</span> <span class="s">"नमस्ते,"</span>, नाम
+
+<span class="k">दोहराओ</span> <span class="n">3</span> क
+    <span class="k">छापो</span> f<span class="s">"कदम {क + 1}"</span>
+
+<span class="k">अगर</span> <span class="n">सत्य</span>
+    <span class="k">छापो</span> <span class="s">"Infinite तैयार है।"</span>`,
+        out: ["नमस्ते, दोस्त", "कदम 1", "कदम 2", "कदम 3", "Infinite तैयार है।"]
+      }
+    ];
+
+    let cur = 0;
+    const tabs = document.getElementById("heroTabs");
+    const code = document.getElementById("heroCode");
+    const out = document.getElementById("heroOut");
+
+    function show(i) {
+      cur = i;
+      tabs.innerHTML = samples.map((s, idx) =>
+        `<button class="${idx === i ? "active" : ""}" onclick="show(${idx})">${s.label}</button>`
+      ).join("");
+      code.innerHTML = samples[i].code;
+      out.innerHTML = samples[i].out.map(l => `<div>${l}</div>`).join("");
+    }
+
+    document.getElementById("heroRunBtn").addEventListener("click", () => {
+      out.style.opacity = "0.25";
+      setTimeout(() => { out.style.opacity = "1"; }, 120);
+    });
+
+    show(0);
+  </script>
+</body>
+</html>
+

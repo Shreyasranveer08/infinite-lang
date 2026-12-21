@@ -1,0 +1,10 @@
+# Multi-file Infinite Language App!
+import math_utils
+import json
+
+say math_utils.greet("Infinite Creator")
+say "PI =", math_utils.PI
+say "7 squared =", math_utils.square(7)
+
+data = {"lang": "Infinite", "version": "2.0.0", "languages": 17}
+say "JSON:", json.dumps(data)

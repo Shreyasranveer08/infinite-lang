@@ -1,0 +1,34 @@
+{
+  "name": "infinite-lang",
+  "displayName": "Infinite Language",
+  "description": "Syntax highlighting and language support for Infinite Language (.inf) — Python-style, write in ANY human language.",
+  "version": "4.0.0",
+  "publisher": "infinite-lang",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "infinite",
+        "aliases": ["Infinite", "infinite", "Infinite Language"],
+        "extensions": [".inf"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "infinite",
+        "scopeName": "source.infinite",
+        "path": "./syntaxes/infinite.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "infinite",
+        "path": "./snippets/infinite.json"
+      }
+    ]
+  }
+}

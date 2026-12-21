@@ -1,0 +1,26 @@
+# Infinite Easy Syntax - Sabse Easy!
+# No colons needed. No parentheses needed for say / print / dikhao / छापो.
+
+name = "Bhai"
+say "Namaste", name
+say "Welcome to Infinite Language!"
+
+# Ultra-easy repeat loop!
+repeat 3 i
+    say f"Step {i + 1}: Infinite is SO easy!"
+
+# Clean functions & conditions without colons
+def check_score(score)
+    if score >= 90
+        say "Topper! Score:", score
+    elif score >= 70
+        say "Mast score:", score
+    else
+        say "Keep going!"
+
+check_score(95)
+check_score(78)
+
+# Same syntax in Hinglish!
+dohrao 2
+    dikhao "Hinglish mein bhi itna hi easy hai!"
